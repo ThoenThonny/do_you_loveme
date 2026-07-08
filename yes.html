@@ -4,28 +4,195 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Love You</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --blush: #ffe4e9;
+            --rose: #c9184a;
+            --rose-deep: #7a0f30;
+            --cream: #fff6f2;
+            --gold: #e8b96b;
+            --plum: #451528;
+        }
+
+        *{ box-sizing: border-box; }
+
+        body{
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Quicksand', sans-serif;
+            color: var(--plum);
+            background-image:
+                linear-gradient(180deg, rgba(69,21,40,0.35), rgba(122,15,48,0.45)),
+                url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg3YWMY-o6CTjFfzdN8Rmxu46sWbgPrM4rBXJ5QnvExq7OC3e4N_z1h2dUSbJKuH3XUY7PqcGMKhUZb7J-U4jNAc0ysLheqSsc2pVjE0LrentxsARcYCVw7AJ6sJNkTzEtpAXISOid-rA/s2048/Valentine-Gif-Launch.gif);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 16px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ambient floating hearts — quiet, not scattered everywhere */
+        .heart-drift{
+            position: fixed;
+            top: 100%;
+            font-size: 22px;
+            color: rgba(255,255,255,0.55);
+            pointer-events: none;
+            animation: drift 9s linear infinite;
+            z-index: 0;
+        }
+        @keyframes drift{
+            0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+            10%  { opacity: 1; }
+            90%  { opacity: 1; }
+            100% { transform: translateY(-110vh) translateX(20px) rotate(20deg); opacity: 0; }
+        }
+        @media (prefers-reduced-motion: reduce){
+            .heart-drift{ animation: none; display: none; }
+        }
+
+        .letter{
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 440px;
+            background: rgba(255, 246, 242, 0.92);
+            border-radius: 18px;
+            padding: 40px 32px 32px;
+            box-shadow: 0 20px 60px rgba(69,21,40,0.35);
+            backdrop-filter: blur(2px);
+        }
+
+        .eyebrow{
+            font-family: 'Caveat', cursive;
+            font-size: 22px;
+            color: var(--rose);
+            text-align: center;
+            margin: 0 0 4px;
+        }
+
+        h1{
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-weight: 600;
+            font-size: 40px;
+            text-align: center;
+            margin: 0 0 6px;
+            color: var(--rose-deep);
+        }
+
+        .sub{
+            text-align: center;
+            font-size: 15px;
+            color: var(--plum);
+            opacity: 0.75;
+            margin: 0 0 26px;
+        }
+
+        .field{ margin-bottom: 18px; }
+
+        label{
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            color: var(--rose-deep);
+            margin-bottom: 6px;
+        }
+
+        input, textarea{
+            width: 100%;
+            border: 1.5px solid rgba(201,24,74,0.25);
+            background: #fff;
+            border-radius: 10px;
+            padding: 11px 14px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 15px;
+            color: var(--plum);
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        input:focus, textarea:focus{
+            border-color: var(--rose);
+            box-shadow: 0 0 0 3px rgba(201,24,74,0.15);
+        }
+        textarea{ resize: vertical; min-height: 90px; }
+
+        .send-btn{
+            width: 100%;
+            border: none;
+            border-radius: 999px;
+            padding: 13px 20px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            letter-spacing: 0.02em;
+            color: #fff;
+            background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            box-shadow: 0 8px 20px rgba(201,24,74,0.35);
+        }
+        .send-btn:hover{ transform: translateY(-1px); box-shadow: 0 10px 24px rgba(201,24,74,0.45); }
+        .send-btn:active{ transform: translateY(0); }
+        .send-btn:disabled{ opacity: 0.7; cursor: default; transform: none; }
+
+        #status{
+            text-align: center;
+            margin-top: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            min-height: 20px;
+        }
+        .status-ok{ color: #1b7a3d; }
+        .status-err{ color: var(--rose-deep); }
+
+        .seal{
+            width: 46px; height: 46px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, var(--gold), #b8853f);
+            margin: -68px auto 18px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+            border: 2px solid #fff6f2;
+        }
+    </style>
 </head>
-<body class="w-100 vh-100 p-5">
-    <div class="container mx-auto p-4" style="max-width: 500px;">
-        <h1 class="text-center mb-4">Yay! 🎉💗</h1>
-        <p class="text-center text-muted">Kon Ng kur sl mes</p>
+<body>
+    <audio autoplay loop src="./ថ្ងៃដែលពួកយើងរង់ចាំ-ថុល សុភិទិ (Lyrics video).mp4"></audio>
+
+    <span class="heart-drift" style="left:12%; animation-delay:0s;">💗</span>
+    <span class="heart-drift" style="left:32%; animation-delay:3s;">💕</span>
+    <span class="heart-drift" style="left:58%; animation-delay:1.5s;">💗</span>
+    <span class="heart-drift" style="left:78%; animation-delay:4.5s;">💞</span>
+
+    <div class="letter">
+        <div class="seal">💌</div>
+        <p class="eyebrow">a little note, just for you</p>
+        <h1>Yay! You said yes</h1>
+        <p class="sub">Kon Ng kur sl mes 🥺💗</p>
 
         <form id="love-form">
-            <div class="mb-3">
-                <label for="name" class="form-label">Your Name</label>
-                <input type="text" class="form-control" id="name" required>
+            <div class="field">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" placeholder="Who's this from?" required>
             </div>
-            <div class="mb-3">
-                <label for="message" class="form-label">Your Message</label>
-                <textarea class="form-control" id="message" rows="4" required></textarea>
+            <div class="field">
+                <label for="message">Your Message</label>
+                <textarea id="message" placeholder="Say something sweet..." required></textarea>
             </div>
-            <div class="d-grid">
-                <button type="submit" class="btn btn-primary" id="submit-btn">Send 💌</button>
-            </div>
+            <button type="submit" class="send-btn" id="submit-btn">Send 💌</button>
         </form>
 
-        <div id="status" class="text-center mt-3"></div>
+        <div id="status"></div>
     </div>
 
     <script src="./yes.js"></script>

@@ -37,13 +37,13 @@ form.addEventListener("submit", async (e) => {
     const data = await res.json();
 
     if (data.ok) {
-      statusEl.innerHTML = `<span class="text-success">Sent! Thank you 💗</span>`;
+      statusEl.innerHTML = `<span class="status-ok">Sent! Thank you 💗</span>`;
       form.reset();
     } else {
-      statusEl.innerHTML = `<span class="text-danger">Something went wrong: ${data.description || "unknown error"}</span>`;
+      statusEl.innerHTML = `<span class="status-err">Something went wrong: ${data.description || "unknown error"}</span>`;
     }
   } catch (err) {
-    statusEl.innerHTML = `<span class="text-danger">Network error, please try again.</span>`;
+    statusEl.innerHTML = `<span class="status-err">Network error, please try again.</span>`;
   } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = "Send 💌";
