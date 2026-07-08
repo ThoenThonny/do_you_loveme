@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love You</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body class="w-100 vh-100 p-5">
+    <div class="container mx-auto p-4" style="max-width: 500px;">
+        <h1 class="text-center mb-4">Yay! 🎉💗</h1>
+        <p class="text-center text-muted">Kon Ng kur sl mes</p>
+
+        <form id="love-form">
+            <div class="mb-3">
+                <label for="name" class="form-label">Your Name</label>
+                <input type="text" class="form-control" id="name" required>
+            </div>
+            <div class="mb-3">
+                <label for="message" class="form-label">Your Message</label>
+                <textarea class="form-control" id="message" rows="4" required></textarea>
+            </div>
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary" id="submit-btn">Send 💌</button>
+            </div>
+        </form>
+
+        <div id="status" class="text-center mt-3"></div>
+    </div>
+
+    <script src="./yes.js"></script>
+</body>
+</html>
